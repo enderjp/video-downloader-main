@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: fb-scraper
+    env: python
+    plan: free
+    pythonVersion: 3.11
+    rootDir: video-downloader-main
+    buildCommand: |
+      apt-get update && apt-get install -y chromium chromium-driver && \
+      pip install -r requirements.txt
+    startCommand: uvicorn main_selenium:app --host 0.0.0.0 --port $PORT
